@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фокус: таймер помодоро</title>
+<meta name="claude:search" content="Таймер помодоро: работа 25 минут, перерывы, задачи с планом и статистика по дням. Красное поле с крупным временем в кольце меняет цвет на перерыве. Pomodoro timer, focus timer.">
+<meta name="description" content="Таймер помодоро с задачами, статистикой и точным счётом даже в спящей вкладке.">
+<meta property="og:title" content="Фокус: таймер помодоро">
+<meta property="og:description" content="Таймер помодоро с задачами, статистикой и точным счётом даже в спящей вкладке.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section class="clock" aria-label="Таймер"><div class="bar">Фокус<button type="button" class="ib" id="open" aria-label="Настройки" data-icon="gear"></button></div>
+<div class="seg"><button type="button" data-phase="work">Работа</button><button type="button" data-phase="short">Перерыв</button><button type="button" data-phase="long">Большой</button></div>
+<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="97"/><circle class="run" cx="100" cy="100" r="97"/></svg><div><h1 role="timer">25:00</h1><p></p></div></div>
+<div class="dots" role="img"></div>
+<div class="go"><button type="button" class="ib" id="reset" aria-label="Начать этап заново" data-icon="reset"></button><button type="button" class="btn" id="go"></button><button type="button" class="ib" id="skip" aria-label="Пропустить этап" data-icon="skip"></button></div></section>
+<main><section><h2>Задачи</h2><form class="add"><input class="in" id="task" placeholder="Что нужно сделать" maxlength="140" aria-label="Новая задача"><select class="in" id="plan" aria-label="Сколько помидоров"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select><button class="btn main" aria-label="Добавить задачу" data-icon="plus"></button></form><p class="empty">Запишите задачу и число помидоров на неё. Таймер посчитает, когда вы закончите.</p><ul class="tasks"></ul><p class="empty" id="finish"></p><button type="button" class="btn line" id="clear" style="margin-top:12px" hidden>Убрать готовые</button></section>
+<section><h2>Эта неделя</h2><div class="big"></div><div class="week" role="img" aria-label="Минуты в фокусе по дням недели"></div><button type="button" class="btn line" id="csv" style="margin-top:18px" data-icon="download">Скачать историю</button></section></main>
+<dialog id="settings" aria-labelledby="hs"><div class="dh"><h2 id="hs">Настройки</h2><button type="button" class="ib" data-close aria-label="Закрыть" data-icon="close"></button></div><div class="set"><label class="lab">Работа, мин<input class="in" id="s-work" type="number" min="1" max="180"></label><label class="lab">Перерыв<input class="in" id="s-short" type="number" min="1" max="60"></label><label class="lab">Большой<input class="in" id="s-long" type="number" min="1" max="120"></label></div><label class="lab" style="margin-bottom:10px">Большой перерыв после скольких помидоров<input class="in" id="s-every" type="number" min="1" max="10"></label><label class="tick"><input type="checkbox" id="s-auto">Запускать следующий этап сразу</label><label class="tick"><input type="checkbox" id="s-sound">Звук в конце этапа</label><label class="tick"><input type="checkbox" id="s-notify">Уведомление в конце этапа</label></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
